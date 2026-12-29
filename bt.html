@@ -1,0 +1,2058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BetUnlock - Gaming App UI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f1a;
+      --sidebar: #0f1525;
+      --card: #151c2e;
+      --card-hover: #1a2338;
+      --green: #00c853;
+      --green-dark: #00a844;
+      --purple: #7c4dff;
+      --blue: #2979ff;
+      --orange: #ff9100;
+      --red: #ff1744;
+      --text: #ffffff;
+      --text-muted: #8b95a8;
+      --border: #1e2738;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #05070d;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ========== DESKTOP DASHBOARD ========== */
+    .desktop {
+      display: flex;
+      height: 100vh;
+      background: var(--bg);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background: var(--sidebar);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 12px;
+      flex-shrink: 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px 24px;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #00c853, #00e676);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #000;
+    }
+
+    .logo-text {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .logo-text span {
+      display: block;
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-item:hover {
+      background: rgba(255,255,255,0.05);
+      color: #fff;
+    }
+
+    .nav-item.active {
+      background: linear-gradient(90deg, #00c853, #00e676);
+      color: #000;
+      font-weight: 600;
+    }
+
+    .nav-item i {
+      width: 20px;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    .promo-box {
+      background: linear-gradient(145deg, #1a2338, #151c2e);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 20px;
+    }
+
+    .promo-box h4 {
+      font-size: 13px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .promo-box p {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 16px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      width: 100%;
+      transition: 0.2s;
+    }
+
+    .btn-green:hover {
+      background: var(--green-dark);
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .topbar {
+      height: 64px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      gap: 20px;
+      background: rgba(11,15,26,0.95);
+    }
+
+    .search {
+      flex: 1;
+      max-width: 420px;
+      position: relative;
+    }
+
+    .search input {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px 10px 40px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search::before {
+      content: "🔍";
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      opacity: 0.6;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-left: auto;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2979ff, #7c4dff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .user-meta {
+      text-align: right;
+    }
+
+    .user-meta .name {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .user-meta .level {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Content Area */
+    .content {
+      flex: 1;
+      padding: 20px 24px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 20px;
+    }
+
+    /* Left Column */
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      height: 220px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(120deg, #0a1f12 0%, #0d2a1a 40%, #0a1520 100%);
+      border: 1px solid rgba(0,200,83,0.2);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=900') center/cover;
+      opacity: 0.35;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 28px 32px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .hero-logo .icon {
+      width: 28px;
+      height: 28px;
+      background: var(--green);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #000;
+      font-size: 14px;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 span {
+      color: var(--green);
+    }
+
+    .hero-tags {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .hero-tags span {
+      background: rgba(255,255,255,0.08);
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .btn-bet {
+      background: var(--green);
+      color: #000;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 28px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      width: fit-content;
+      transition: 0.2s;
+    }
+
+    .btn-bet:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,200,83,0.3);
+    }
+
+    /* Match Card on Hero */
+    .match-card {
+      position: absolute;
+      right: 28px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(15,21,37,0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 16px 20px;
+      width: 240px;
+      z-index: 3;
+    }
+
+    .match-card .league {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .match-card .teams {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .team {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .team img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      margin-bottom: 4px;
+      background: #222;
+    }
+
+    .vs {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .odds {
+      display: flex;
+      gap: 8px;
+    }
+
+    .odd {
+      flex: 1;
+      background: rgba(0,200,83,0.15);
+      border: 1px solid rgba(0,200,83,0.3);
+      border-radius: 8px;
+      padding: 8px 4px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--green);
+    }
+
+    .odd span {
+      display: block;
+      font-size: 10px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    /* Category Buttons */
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .cat-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .cat-btn:hover {
+      background: var(--card-hover);
+      transform: translateY(-2px);
+    }
+
+    .cat-btn .icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .cat-btn.sports .icon { background: linear-gradient(135deg, #00c853, #00e676); }
+    .cat-btn.casino .icon { background: linear-gradient(135deg, #7c4dff, #b388ff); }
+    .cat-btn.live .icon { background: linear-gradient(135deg, #ff1744, #ff5252); }
+    .cat-btn.virtuals .icon { background: linear-gradient(135deg, #ff9100, #ffab40); }
+
+    .cat-btn h3 {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .cat-btn p {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Live Matches */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .section-header h2 {
+      font-size: 16px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background: #ff1744;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+    }
+
+    .tab {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: rgba(0,200,83,0.15);
+      color: var(--green);
+      border-color: rgba(0,200,83,0.3);
+    }
+
+    .view-all {
+      font-size: 12px;
+      color: var(--green);
+      cursor: pointer;
+    }
+
+    .matches {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-row {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr auto;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .match-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .league-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: #222;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    .match-details h4 {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .match-details p {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .odds-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .odd-btn {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+      min-width: 48px;
+      text-align: center;
+      transition: 0.15s;
+    }
+
+    .odd-btn:hover {
+      background: rgba(0,200,83,0.2);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .live-badge {
+      background: #ff1744;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Right Column */
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .wallet-card {
+      background: linear-gradient(145deg, #0d2a1a, #0a1f12);
+      border: 1px solid rgba(0,200,83,0.25);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .wallet-card .label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wallet-card .balance {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+
+    .wallet-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .wallet-actions button {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-deposit {
+      background: var(--green);
+      color: #000;
+    }
+
+    .btn-withdraw {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2) !important;
+      color: #fff;
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .qa-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .qa-btn:hover {
+      background: var(--card-hover);
+    }
+
+    .qa-btn .icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .qa-btn span {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* Promo Cards */
+    .promo {
+      border-radius: 14px;
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .promo.monday {
+      background: linear-gradient(135deg, #4a148c, #7b1fa2);
+    }
+
+    .promo.friday {
+      background: linear-gradient(135deg, #0d47a1, #1565c0);
+    }
+
+    .promo .day {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(255,255,255,0.15);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .promo h3 {
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .promo p {
+      font-size: 12px;
+      opacity: 0.85;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .promo button {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* Popular Games */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .game-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .game-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0,200,83,0.4);
+    }
+
+    .game-thumb {
+      height: 70px;
+      background: #1a2338;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+
+    .game-card p {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 8px;
+      text-align: center;
+    }
+
+    /* Recent Transactions */
+    .tx-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tx-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tx-item:last-child {
+      border-bottom: none;
+    }
+
+    .tx-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .tx-info {
+      flex: 1;
+    }
+
+    .tx-info h4 {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .tx-info p {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .tx-amount {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .tx-amount.pos { color: var(--green); }
+    .tx-amount.neg { color: #ff5252; }
+
+    /* ========== MOBILE SCREENS ========== */
+    .mobile-section {
+      background: #05070d;
+      padding: 40px 20px 60px;
+    }
+
+    .mobile-section h2 {
+      text-align: center;
+      font-size: 22px;
+      margin-bottom: 30px;
+      color: #fff;
+    }
+
+    .phones {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .phone {
+      width: 280px;
+      height: 580px;
+      background: #0b0f1a;
+      border-radius: 36px;
+      border: 8px solid #1a1f2e;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+
+    .phone-notch {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 24px;
+      background: #1a1f2e;
+      border-radius: 0 0 16px 16px;
+      z-index: 10;
+    }
+
+    .phone-screen {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .status-bar {
+      height: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 18px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #fff;
+      padding-top: 6px;
+    }
+
+    /* Splash */
+    .splash {
+      background: linear-gradient(180deg, #0a1f12 0%, #05070d 100%);
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 24px;
+    }
+
+    .splash .logo-big {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #00c853, #00e676);
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      font-weight: 800;
+      color: #000;
+      margin: 0 auto 16px;
+    }
+
+    .splash h1 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .splash p {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-bottom: 40px;
+    }
+
+    .splash .btn-green {
+      width: 100%;
+      padding: 14px;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    .splash .btn-outline {
+      width: 100%;
+      padding: 14px;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .trusted {
+      margin-top: 30px;
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    /* Login */
+    .login {
+      padding: 40px 24px 24px;
+    }
+
+    .login h2 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .login > p {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-bottom: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .form-group input {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 14px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .remember {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      margin-bottom: 24px;
+      color: var(--text-muted);
+    }
+
+    .social {
+      display: flex;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .social button {
+      flex: 1;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .create {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .create a {
+      color: var(--green);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Mobile Home / Sports / etc */
+    .m-header {
+      padding: 12px 16px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .m-header .logo-sm {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .m-header .logo-sm span {
+      width: 24px;
+      height: 24px;
+      background: var(--green);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #000;
+      font-size: 12px;
+    }
+
+    .balance-box {
+      background: linear-gradient(135deg, #0d2a1a, #0a1f12);
+      border: 1px solid rgba(0,200,83,0.3);
+      border-radius: 14px;
+      margin: 0 16px 16px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .balance-box .label {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .balance-box .amount {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 4px 0 12px;
+    }
+
+    .balance-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .balance-actions button {
+      flex: 1;
+      padding: 9px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+
+    .m-cats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding: 0 16px 16px;
+    }
+
+    .m-cat {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 12px 6px;
+      text-align: center;
+      font-size: 11px;
+    }
+
+    .m-cat .ic {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      margin: 0 auto 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .m-section {
+      padding: 0 16px 16px;
+    }
+
+    .m-section h3 {
+      font-size: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .m-match {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .m-match .teams {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .m-match .score {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .m-odds {
+      display: flex;
+      gap: 6px;
+    }
+
+    .m-odds span {
+      flex: 1;
+      background: rgba(255,255,255,0.06);
+      border-radius: 6px;
+      padding: 7px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .m-nav {
+      margin-top: auto;
+      height: 60px;
+      background: #0f1525;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    .m-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .m-nav-item.active {
+      color: var(--green);
+    }
+
+    .m-nav-item i {
+      font-size: 18px;
+    }
+
+    /* Casino grid */
+    .casino-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding: 0 16px;
+    }
+
+    .casino-card {
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .casino-card .thumb {
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      background: #1a2338;
+    }
+
+    .casino-card p {
+      padding: 8px;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    /* Profile */
+    .profile-header {
+      text-align: center;
+      padding: 24px 16px 16px;
+    }
+
+    .profile-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2979ff, #7c4dff);
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .profile-menu {
+      padding: 0 16px;
+    }
+
+    .profile-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .profile-item .ic {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-item .arrow {
+      margin-left: auto;
+      color: var(--text-muted);
+    }
+
+    /* Labels under phones */
+    .phone-label {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Responsive hide desktop on small screens */
+    @media (max-width: 1100px) {
+      .desktop { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== DESKTOP ==================== -->
+  <div class="desktop">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-icon">B</div>
+        <div class="logo-text">
+          BetUnlock
+          <span>Play • Bet • Win</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <div class="nav-item active"><i>🏠</i> Home</div>
+        <div class="nav-item"><i>⚽</i> Sports</div>
+        <div class="nav-item"><i>🎰</i> Casino</div>
+        <div class="nav-item"><i>🔴</i> Live Betting</div>
+        <div class="nav-item"><i>🎮</i> Virtuals</div>
+        <div class="nav-item"><i>🎁</i> Promotions</div>
+        <div class="nav-item"><i>💼</i> Wallet</div>
+        <div class="nav-item"><i>📋</i> Transactions</div>
+        <div class="nav-item"><i>💸</i> Withdrawals</div>
+        <div class="nav-item"><i>🏆</i> Rewards</div>
+        <div class="nav-item"><i>👥</i> Referrals</div>
+        <div class="nav-item"><i>💬</i> Support</div>
+      </nav>
+
+      <div class="promo-box">
+        <h4>🎁 Join the Bigger Win Bigger!</h4>
+        <p>More games. More odds. More rewards.</p>
+        <button class="btn-green">Deposit Now</button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+      <header class="topbar">
+        <div class="search">
+          <input type="text" placeholder="Search for sports, teams, games..." />
+        </div>
+        <div class="user-info">
+          <div style="position:relative">
+            <span style="font-size:18px">🔔</span>
+          </div>
+          <div class="avatar">AA</div>
+          <div class="user-meta">
+            <div class="name">Akorede Ajibaye</div>
+            <div class="level">Level 1</div>
+          </div>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- Left -->
+        <div class="left-col">
+          <!-- Hero -->
+          <div class="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-content">
+              <div class="hero-logo">
+                <div class="icon">B</div>
+                <span style="font-weight:700">BetUnlock</span>
+              </div>
+              <h1>SPORTS <span>BETTING</span></h1>
+              <div class="hero-tags">
+                <span>Top Leagues</span>
+                <span>Live Betting</span>
+                <span>High Odds</span>
+                <span>Fast Payouts</span>
+              </div>
+              <button class="btn-bet">Bet Now</button>
+            </div>
+
+            <div class="match-card">
+              <div class="league">UEFA CHAMPIONS LEAGUE</div>
+              <div class="teams">
+                <div class="team">
+                  <div style="width:32px;height:32px;background:#fff;border-radius:50%;margin:0 auto 4px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#000">RM</div>
+                  Real Madrid
+                </div>
+                <div class="vs">vs</div>
+                <div class="team">
+                  <div style="width:32px;height:32px;background:#a50044;border-radius:50%;margin:0 auto 4px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff">FCB</div>
+                  Barcelona
+                </div>
+              </div>
+              <div style="text-align:center;font-size:11px;color:var(--text-muted);margin-bottom:10px">Today, 8:00 PM</div>
+              <div class="odds">
+                <div class="odd"><span>1</span>1.85</div>
+                <div class="odd"><span>X</span>3.60</div>
+                <div class="odd"><span>2</span>4.20</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Categories -->
+          <div class="categories">
+            <div class="cat-btn sports">
+              <div class="icon">⚽</div>
+              <h3>Sports Betting</h3>
+              <p>Bet on your favourite events</p>
+            </div>
+            <div class="cat-btn casino">
+              <div class="icon">♠️</div>
+              <h3>Casino</h3>
+              <p>Play top casino games</p>
+            </div>
+            <div class="cat-btn live">
+              <div class="icon">🔴</div>
+              <h3>Live Casino</h3>
+              <p>Real dealers, real action</p>
+            </div>
+            <div class="cat-btn virtuals">
+              <div class="icon">🎮</div>
+              <h3>Virtuals</h3>
+              <p>Fast paced virtual games</p>
+            </div>
+          </div>
+
+          <!-- Live Now -->
+          <div>
+            <div class="section-header">
+              <h2><span class="live-dot"></span> Live Now</h2>
+              <div class="tabs">
+                <div class="tab active">Football</div>
+                <div class="tab">Tennis</div>
+                <div class="tab">Basketball</div>
+                <div class="tab">Ice Hockey</div>
+                <div class="tab">All</div>
+              </div>
+              <span class="view-all">View All</span>
+            </div>
+
+            <div class="matches">
+              <!-- Match 1 -->
+              <div class="match-row">
+                <div class="match-info">
+                  <div class="league-logo">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div>
+                  <div class="match-details">
+                    <h4>Manchester United vs Arsenal</h4>
+                    <p>Premier League • 1 - 0 • 42'</p>
+                  </div>
+                </div>
+                <div class="odds-group">
+                  <button class="odd-btn">1.95</button>
+                  <button class="odd-btn">3.40</button>
+                  <button class="odd-btn">3.60</button>
+                </div>
+                <div class="odds-group">
+                  <button class="odd-btn">1.85</button>
+                  <button class="odd-btn">1.95</button>
+                </div>
+                <div class="odds-group">
+                  <button class="odd-btn">1.75</button>
+                  <button class="odd-btn">2.05</button>
+                </div>
+                <span class="live-badge">LIVE</span>
+              </div>
+
+              <!-- Match 2 -->
+              <div class="match-row">
+                <div class="match-info">
+                  <div class="league-logo">🇪🇸</div>
+                  <div class="match-details">
+                    <h4>Barcelona vs Real Madrid</h4>
+                    <p>La Liga • 0 - 0 • 18'</p>
+                  </div>
+                </div>
+                <div class="odds-group">
+                  <button class="odd-btn">1.92</button>
+                  <button class="odd-btn">3.45</button>
+                  <button class="odd-btn">3.80</button>
+                </div>
+                <div class="odds-group">
+                  <button class="odd-btn">1.78</button>
+                  <button class="odd-btn">2.02</button>
+                </div>
+                <div class="odds-group">
+                  <button class="odd-btn">1.70</button>
+                  <button class="odd-btn">2.10</button>
+                </div>
+                <span class="live-badge">LIVE</span>
+              </div>
+
+              <!-- Match 3 -->
+              <div class="match-row">
+                <div class="match-info">
+                  <div class="league-logo">🏀</div>
+                  <div class="match-details">
+                    <h4>Lakers vs Celtics</h4>
+                    <p>NBA • 68 - 72 • Q3 06:45</p>
+                  </div>
+                </div>
+                <div class="odds-group">
+                  <button class="odd-btn">2.75</button>
+                  <button class="odd-btn">1.45</button>
+                </div>
+                <div class="odds-group">
+                  <button class="odd-btn">1.85</button>
+                  <button class="odd-btn">1.95</button>
+                </div>
+                <div class="odds-group">
+                  <button class="odd-btn">1.80</button>
+                  <button class="odd-btn">1.90</button>
+                </div>
+                <span class="live-badge">LIVE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right -->
+        <div class="right-col">
+          <!-- Wallet -->
+          <div class="wallet-card">
+            <div class="label">Wallet Balance 👁</div>
+            <div class="balance">₦25,430.00</div>
+            <div class="wallet-actions">
+              <button class="btn-deposit">Deposit</button>
+              <button class="btn-withdraw">Withdraw</button>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="quick-actions">
+            <div class="qa-btn">
+              <div class="icon" style="background:rgba(0,200,83,0.2)">⚽</div>
+              <span>Bet Now</span>
+            </div>
+            <div class="qa-btn">
+              <div class="icon" style="background:rgba(124,77,255,0.2)">♠️</div>
+              <span>Casino</span>
+            </div>
+            <div class="qa-btn">
+              <div class="icon" style="background:rgba(255,145,0,0.2)">🎮</div>
+              <span>Virtuals</span>
+            </div>
+            <div class="qa-btn">
+              <div class="icon" style="background:rgba(41,121,255,0.2)">🎁</div>
+              <span>Promotions</span>
+            </div>
+          </div>
+
+          <!-- Monday Takeout -->
+          <div class="promo monday">
+            <div class="day">MON</div>
+            <h3>Monday Takeout</h3>
+            <p>Get 10% cashback on your weekly casino play!</p>
+            <button>Claim Now</button>
+          </div>
+
+          <!-- Friday Giveaway -->
+          <div class="promo friday">
+            <div class="day">FRI</div>
+            <h3>Friday Giveaway</h3>
+            <p>Win up to ₦10,000 (10% credited to your balance)</p>
+            <button>Claim Now</button>
+          </div>
+
+          <!-- Popular Games -->
+          <div>
+            <div class="section-header">
+              <h2 style="font-size:14px">Popular Games</h2>
+              <span class="view-all">View All</span>
+            </div>
+            <div class="games-grid">
+              <div class="game-card">
+                <div class="game-thumb">7️⃣</div>
+                <p>Slots</p>
+              </div>
+              <div class="game-card">
+                <div class="game-thumb">🃏</div>
+                <p>Blackjack</p>
+              </div>
+              <div class="game-card">
+                <div class="game-thumb">🎡</div>
+                <p>Roulette</p>
+              </div>
+              <div class="game-card">
+                <div class="game-thumb">🚀</div>
+                <p>Crash</p>
+              </div>
+              <div class="game-card">
+                <div class="game-thumb">👩</div>
+                <p>Live Casino</p>
+              </div>
+              <div class="game-card">
+                <div class="game-thumb">💰</div>
+                <p>Jackpot</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Transactions -->
+          <div>
+            <div class="section-header">
+              <h2 style="font-size:14px">Recent Transactions</h2>
+              <span class="view-all">View All</span>
+            </div>
+            <div class="tx-list">
+              <div class="tx-item">
+                <div class="tx-icon" style="background:rgba(255,23,68,0.15)">⚽</div>
+                <div class="tx-info">
+                  <h4>Sports Bet</h4>
+                  <p>2 hours ago</p>
+                </div>
+                <div class="tx-amount neg">- ₦5,000</div>
+              </div>
+              <div class="tx-item">
+                <div class="tx-icon" style="background:rgba(0,200,83,0.15)">⬇️</div>
+                <div class="tx-info">
+                  <h4>Deposit</h4>
+                  <p>5 hours ago</p>
+                </div>
+                <div class="tx-amount pos">+ ₦10,000</div>
+              </div>
+              <div class="tx-item">
+                <div class="tx-icon" style="background:rgba(255,145,0,0.15)">🔄</div>
+                <div class="tx-info">
+                  <h4>Points Conversion</h4>
+                  <p>1 day ago</p>
+                </div>
+                <div class="tx-amount neg">- ₦500</div>
+              </div>
+              <div class="tx-item">
+                <div class="tx-icon" style="background:rgba(255,23,68,0.15)">⬆️</div>
+                <div class="tx-info">
+                  <h4>Withdrawal</h4>
+                  <p>2 days ago</p>
+                </div>
+                <div class="tx-amount neg">- ₦20,000</div>
+              </div>
+              <div class="tx-item">
+                <div class="tx-icon" style="background:rgba(0,200,83,0.15)">🎰</div>
+                <div class="tx-info">
+                  <h4>Casino Win</h4>
+                  <p>2 days ago</p>
+                </div>
+                <div class="tx-amount pos">+ ₦15,000</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MOBILE SCREENS ==================== -->
+  <div class="mobile-section">
+    <h2>Mobile Screens</h2>
+    <div class="phones">
+
+      <!-- 1. Splash -->
+      <div>
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="phone-screen splash">
+            <div class="status-bar">
+              <span>9:41</span>
+              <span>📶 🔋</span>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center">
+              <div class="logo-big">B</div>
+              <h1>BetUnlock</h1>
+              <p>Play • Bet • Win</p>
+              <div style="width:100%;margin-top:40px">
+                <button class="btn-green">Get Started</button>
+                <button class="btn-outline">Login</button>
+              </div>
+              <div class="trusted">
+                <span>✓ Trusted</span>
+                <span>✓ Secure</span>
+                <span>✓ Fair</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-label">Splash Screen</div>
+      </div>
+
+      <!-- 2. Login -->
+      <div>
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="phone-screen login">
+            <div class="status-bar">
+              <span>9:41</span>
+              <span>📶 🔋</span>
+            </div>
+            <h2>Welcome Back</h2>
+            <p>Sign in to your account</p>
+
+            <div class="form-group">
+              <label>Username/Phone</label>
+              <input type="text" placeholder="Username or Phone Number" />
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <input type="password" placeholder="Password" />
+            </div>
+
+            <div class="remember">
+              <label><input type="checkbox" /> Remember me</label>
+              <a href="#" style="color:var(--green)">Forgot Password?</a>
+            </div>
+
+            <button class="btn-green" style="width:100%;padding:14px;font-size:15px">Login</button>
+
+            <div style="text-align:center;margin:16px 0;color:var(--text-muted);font-size:12px">OR</div>
+
+            <div class="social">
+              <button>G</button>
+              <button></button>
+              <button>f</button>
+            </div>
+
+            <div class="create">
+              Don't have an account? <a href="#">Create an Account</a>
+            </div>
+          </div>
+        </div>
+        <div class="phone-label">Login Screen</div>
+      </div>
+
+      <!-- 3. Home -->
+      <div>
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="status-bar">
+              <span>9:41</span>
+              <span>📶 🔋</span>
+            </div>
+            <div class="m-header">
+              <div class="logo-sm"><span>B</span> BetUnlock</div>
+              <span>🔔</span>
+            </div>
+
+            <div class="balance-box">
+              <div class="label">Wallet Balance</div>
+              <div class="amount">₦25,430.00</div>
+              <div class="balance-actions">
+                <button class="btn-deposit">Deposit</button>
+                <button class="btn-withdraw">Withdraw</button>
+              </div>
+            </div>
+
+            <div class="m-cats">
+              <div class="m-cat"><div class="ic" style="background:rgba(0,200,83,0.2)">⚽</div>Sports</div>
+              <div class="m-cat"><div class="ic" style="background:rgba(124,77,255,0.2)">♠️</div>Casino</div>
+              <div class="m-cat"><div class="ic" style="background:rgba(255,23,68,0.2)">🔴</div>Live Casino</div>
+              <div class="m-cat"><div class="ic" style="background:rgba(255,145,0,0.2)">🎮</div>Virtuals</div>
+            </div>
+
+            <div class="m-section">
+              <h3>Live Matches <span class="view-all">View All</span></h3>
+              <div class="m-match">
+                <div class="teams">Man United vs Arsenal</div>
+                <div class="score">1 - 0 • 42'</div>
+                <div class="m-odds">
+                  <span>1.95</span><span>3.40</span><span>3.60</span>
+                </div>
+              </div>
+              <div class="m-match">
+                <div class="teams">Barcelona vs Real Madrid</div>
+                <div class="score">0 - 0 • 18'</div>
+                <div class="m-odds">
+                  <span>1.92</span><span>3.45</span><span>3.80</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="m-nav">
+              <div class="m-nav-item active"><i>🏠</i>Home</div>
+              <div class="m-nav-item"><i>⚽</i>Sports</div>
+              <div class="m-nav-item"><i>🎰</i>Casino</div>
+              <div class="m-nav-item"><i>💼</i>Wallet</div>
+              <div class="m-nav-item"><i>⋯</i>More</div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-label">Home Screen</div>
+      </div>
+
+      <!-- 4. Sports -->
+      <div>
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="status-bar">
+              <span>9:41</span>
+              <span>📶 🔋</span>
+            </div>
+            <div class="m-header">
+              <div style="display:flex;align-items:center;gap:8px">
+                <span>←</span>
+                <strong>Sports</strong>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:8px;padding:0 16px 12px;overflow-x:auto">
+              <div class="tab active">Football</div>
+              <div class="tab">Basketball</div>
+              <div class="tab">Tennis</div>
+              <div class="tab">Other</div>
+            </div>
+
+            <div class="m-section">
+              <h3>Premier League</h3>
+              <div class="m-match">
+                <div class="teams">Man United vs Arsenal</div>
+                <div class="score">1 - 0 • 42' <span class="live-badge" style="margin-left:6px">LIVE</span></div>
+                <div class="m-odds">
+                  <span>1.95</span><span>3.40</span><span>3.60</span>
+                </div>
+              </div>
+              <div class="m-match">
+                <div class="teams">Barcelona vs Real Madrid</div>
+                <div class="score">0 - 0 • 18'</div>
+                <div class="m-odds">
+                  <span>1.92</span><span>3.45</span><span>3.80</span>
+                </div>
+              </div>
+              <div class="m-match">
+                <div class="teams">Chelsea vs Liverpool</div>
+                <div class="score">0 - 0 • 15'</div>
+                <div class="m-odds">
+                  <span>2.10</span><span>3.20</span><span>3.40</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="m-nav">
+              <div class="m-nav-item"><i>🏠</i>Home</div>
+              <div class="m-nav-item active"><i>⚽</i>Sports</div>
+              <div class="m-nav-item"><i>🎰</i>Casino</div>
+              <div class="m-nav-item"><i>💼</i>Wallet</div>
+              <div class="m-nav-item"><i>⋯</i>More</div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-label">Sports Betting</div>
+      </div>
+
+      <!-- 5. Casino -->
+      <div>
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="status-bar">
+              <span>9:41</span>
+              <span>📶 🔋</span>
+            </div>
+            <div class="m-header">
+              <div style="display:flex;align-items:center;gap:8px">
+                <span>←</span>
+                <strong>Casino</strong>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:8px;padding:0 16px 16px;overflow-x:auto;font-size:12px">
+              <div class="tab active">All</div>
+              <div class="tab">Slots</div>
+              <div class="tab">Live Casino</div>
+              <div class="tab">Roulette</div>
+              <div class="tab">Blackjack</div>
+            </div>
+
+            <div class="casino-grid">
+              <div class="casino-card">
+                <div class="thumb">7️⃣</div>
+                <p>Slots</p>
+              </div>
+              <div class="casino-card">
+                <div class="thumb">🃏</div>
+                <p>Blackjack</p>
+              </div>
+              <div class="casino-card">
+                <div class="thumb">🎡</div>
+                <p>Roulette</p>
+              </div>
+              <div class="casino-card">
+                <div class="thumb">🚀</div>
+                <p>Crash</p>
+              </div>
+              <div class="casino-card">
+                <div class="thumb">👩</div>
+                <p>Live Casino</p>
+              </div>
+              <div class="casino-card">
+                <div class="thumb">🎲</div>
+                <p>Texas Hold'em</p>
+              </div>
+            </div>
+
+            <div class="m-nav">
+              <div class="m-nav-item"><i>🏠</i>Home</div>
+              <div class="m-nav-item"><i>⚽</i>Sports</div>
+              <div class="m-nav-item active"><i>🎰</i>Casino</div>
+              <div class="m-nav-item"><i>💼</i>Wallet</div>
+              <div class="m-nav-item"><i>⋯</i>More</div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-label">Casino Games</div>
+      </div>
+
+      <!-- 6. Wallet -->
+      <div>
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="status-bar">
+              <span>9:41</span>
+              <span>📶 🔋</span>
+            </div>
+            <div class="m-header">
+              <div style="display:flex;align-items:center;gap:8px">
+                <span>←</span>
+                <strong>Wallet</strong>
+              </div>
+            </div>
+
+            <div class="balance-box">
+              <div class="label">Available Balance</div>
+              <div class="amount">₦25,430.00</div>
+              <div class="balance-actions">
+                <button class="btn-deposit">Deposit</button>
+                <button class="btn-withdraw">Withdraw</button>
+                <button style="background:transparent;border:1px solid rgba(255,255,255,0.2);color:#fff;border-radius:8px;padding:9px;font-weight:600;font-size:13px">Transfer</button>
+              </div>
+            </div>
+
+            <div class="m-section">
+              <h3>Recent Transactions <span class="view-all">View All</span></h3>
+              <div class="tx-item">
+                <div class="tx-icon" style="background:rgba(0,200,83,0.15)">⬇️</div>
+                <div class="tx-info">
+                  <h4>Deposit</h4>
+                  <p>5 hours ago</p>
+                </div>
+                <div class="tx-amount pos">+ ₦10,000</div>
+              </div>
+              <div class="tx-item">
+                <div class="tx-icon" style="background:rgba(255,23,68,0.15)">⚽</div>
+                <div class="tx-info">
+                  <h4>Sports Bet</h4>
+                  <p>2 hours ago</p>
+                </div>
+                <div class="tx-amount neg">- ₦5,000</div>
+              </div>
+              <div class="tx-item">
+                <div class="tx-icon" style="background:rgba(255,145,0,0.15)">🔄</div>
+                <div class="tx-info">
+                  <h4>Points Conversion</h4>
+                  <p>1 day ago</p>
+                </div>
+                <div class="tx-amount neg">- ₦500</div>
+              </div>
+              <div class="tx-item">
+                <div class="tx-icon" style="background:rgba(255,23,68,0.15)">⬆️</div>
+                <div class="tx-info">
+                  <h4>Withdrawal</h4>
+                  <p>2 days ago</p>
+                </div>
+                <div class="tx-amount neg">- ₦20,000</div>
+              </div>
+            </div>
+
+            <div class="m-nav">
+              <div class="m-nav-item"><i>🏠</i>Home</div>
+              <div class="m-nav-item"><i>⚽</i>Sports</div>
+              <div class="m-nav-item"><i>🎰</i>Casino</div>
+              <div class="m-nav-item active"><i>💼</i>Wallet</div>
+              <div class="m-nav-item"><i>⋯</i>More</div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-label">Wallet</div>
+      </div>
+
+      <!-- 7. Profile -->
+      <div>
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="status-bar">
+              <span>9:41</span>
+              <span>📶 🔋</span>
+            </div>
+            <div class="m-header">
+              <div style="display:flex;align-items:center;gap:8px">
+                <span>←</span>
+                <strong>Profile</strong>
+              </div>
+            </div>
+
+            <div class="profile-header">
+              <div class="profile-avatar">AA</div>
+              <h3 style="font-size:18px">Akorede Ajibaye</h3>
+              <p style="color:var(--text-muted);font-size:13px">@akorede123 • Level 1</p>
+            </div>
+
+            <div class="profile-menu">
+              <div class="profile-item">
+                <div class="ic">👤</div>
+                <span>Account Details</span>
+                <span class="arrow">›</span>
+              </div>
+              <div class="profile-item">
+                <div class="ic">🔒</div>
+                <span>Security (2FA)</span>
+                <span class="arrow">›</span>
+              </div>
+              <div class="profile-item">
+                <div class="ic">✅</div>
+                <span>KYC Verification</span>
+                <span style="margin-left:auto;font-size:11px;color:var(--green)">Verified</span>
+              </div>
+              <div class="profile-item">
+                <div class="ic">👥</div>
+                <span>Referral Program</span>
+                <span class="arrow">›</span>
+              </div>
+              <div class="profile-item">
+                <div class="ic">⭐</div>
+                <span>Reward Points</span>
+                <span style="margin-left:auto;font-size:12px;color:var(--text-muted)">1,250 pts</span>
+              </div>
+              <div class="profile-item">
+                <div class="ic">📋</div>
+                <span>Transaction History</span>
+                <span class="arrow">›</span>
+              </div>
+              <div class="profile-item">
+                <div class="ic">⚙️</div>
+                <span>Settings</span>
+                <span class="arrow">›</span>
+              </div>
+              <div class="profile-item">
+                <div class="ic">💬</div>
+                <span>Help & Support</span>
+                <span class="arrow">›</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-label">Profile</div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
